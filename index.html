@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Services Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="logo">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    Local Services Connect
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#providers">Providers</a>
+    <a href="#how">How it works</a>
+   <a href="login.html"> <button class="nav-btn" >Login / Sign up</button> </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <i class="fa-solid fa-location-dot"></i> Jaipur, Rajasthan
+  </div>
+  <h1>Trusted local services, <span>booked in minutes</span></h1>
+  <p>Plumbers, electricians, cleaners & more — right at your doorstep</p>
+  <div class="search-bar">
+    <select id="citySelect">
+      <option>Jaipur</option>
+      <option>Delhi</option>
+      <option>Mumbai</option>
+      <option>Bangalore</option>
+      <option>Chennai</option>
+      <option>Jalore</option>
+      <option>Bhilwara</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="Search for a service... e.g. Plumber" />
+    <button class="search-btn" onclick="handleSearch()">
+      <i class="fa-solid fa-magnifying-glass"></i> Search
+    </button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">1,200+</div>
+      <div class="stat-label">Verified providers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8,500+</div>
+      <div class="stat-label">Bookings done</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.8 ★</div>
+      <div class="stat-label">Avg. rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="section-title">Popular services</div>
+    <div class="section-sub">Choose a category to find providers near you</div>
+    <div class="services-grid">
+
+      <div class="service-card" onclick="filterProviders('Plumber')">
+        <div class="service-icon" style="background:#E1F5EE; color:#0F6E56;">
+          <i class="fa-solid fa-faucet-drip"></i>
+        </div>
+        <div class="service-name">Plumber</div>
+        <div class="service-count">43 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Electrician')">
+        <div class="service-icon" style="background:#E6F1FB; color:#185FA5;">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="service-name">Electrician</div>
+        <div class="service-count">61 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Carpenter')">
+        <div class="service-icon" style="background:#FAEEDA; color:#854F0B;">
+          <i class="fa-solid fa-hammer"></i>
+        </div>
+        <div class="service-name">Carpenter</div>
+        <div class="service-count">28 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Painter')">
+        <div class="service-icon" style="background:#FAECE7; color:#993C1D;">
+          <i class="fa-solid fa-paint-roller"></i>
+        </div>
+        <div class="service-name">Painter</div>
+        <div class="service-count">35 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Cleaner')">
+        <div class="service-icon" style="background:#EAF3DE; color:#3B6D11;">
+          <i class="fa-solid fa-broom"></i>
+        </div>
+        <div class="service-name">Cleaner</div>
+        <div class="service-count">52 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('AC Repair')">
+        <div class="service-icon" style="background:#EEEDFE; color:#534AB7;">
+          <i class="fa-solid fa-temperature-low"></i>
+        </div>
+        <div class="service-name">AC Repair & Service</div>
+        <div class="service-count">39 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Mason')">
+        <div class="service-icon" style="background:#F1EFE8; color:#5F5E5A;">
+          <i class="fa-solid fa-trowel-bricks"></i>
+        </div>
+        <div class="service-name">Mason (Yash Mistri)</div>
+        <div class="service-count">31 providers</div>
+      </div>
+
+      <div class="service-card" onclick="filterProviders('Pest Control')">
+        <div class="service-icon" style="background:#FCEBEB; color:#A32D2D;">
+          <i class="fa-solid fa-bug-slash"></i>
+        </div>
+        <div class="service-name">Pest Control</div>
+        <div class="service-count">24 providers</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOP PROVIDERS -->
+<section id="providers">
+  <div class="section">
+    <div class="section-title">Top rated providers</div>
+    <div class="section-sub">Verified & trusted professionals in Jaipur</div>
+    <div class="providers-grid" id="providersGrid">
+
+      <div class="provider-card" data-service="Plumber">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#E1F5EE; color:#0F6E56;">RK</div>
+          <div>
+            <div class="provider-name">Manish dhaker</div>
+            <div class="provider-service"><i class="fa-solid fa-faucet-drip" style="font-size:12px"></i> Plumber</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★★</span><span class="rating-num">4.9</span></div>
+          <div class="charges">₹300/visit</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 8 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Ramesh Kumar')">Book now</button>
+      </div>
+
+      <div class="provider-card" data-service="Electrician">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#E6F1FB; color:#185FA5;">SP</div>
+          <div>
+            <div class="provider-name">Vikrant</div>
+            <div class="provider-service"><i class="fa-solid fa-bolt" style="font-size:12px"></i> Electrician</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★★</span><span class="rating-num">4.8</span></div>
+          <div class="charges">₹350/visit</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 12 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Suresh Patel')">Book now</button>
+      </div>
+
+      <div class="provider-card" data-service="Cleaner">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#EEEDFE; color:#534AB7;">AV</div>
+          <div>
+            <div class="provider-name">ajay</div>
+            <div class="provider-service"><i class="fa-solid fa-broom" style="font-size:12px"></i> Cleaner</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★☆</span><span class="rating-num">4.7</span></div>
+          <div class="charges">₹250/visit</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 5 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Anita Verma')">Book now</button>
+      </div>
+
+      <div class="provider-card" data-service="Carpenter">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#FAEEDA; color:#854F0B;">MS</div>
+          <div>
+            <div class="provider-name">Sattu</div>
+            <div class="provider-service"><i class="fa-solid fa-hammer" style="font-size:12px"></i> Carpenter</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★★</span><span class="rating-num">4.9</span></div>
+          <div class="charges">₹400/visit</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 15 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Mohan Sharma')">Book now</button>
+      </div>
+
+      <div class="provider-card" data-service="Mason">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#F1EFE8; color:#5F5E5A;">BL</div>
+          <div>
+            <div class="provider-name">Bhanu Lal</div>
+            <div class="provider-service"><i class="fa-solid fa-trowel-bricks" style="font-size:12px"></i> Mason (Raj Mistri)</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★★</span><span class="rating-num">4.8</span></div>
+          <div class="charges">₹500/visit</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 20 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Bhanu Lal')">Book now</button>
+      </div>
+
+      <div class="provider-card" data-service="Pest Control">
+        <div class="provider-top">
+          <div class="provider-avatar" style="background:#FCEBEB; color:#A32D2D;">VK</div>
+          <div>
+            <div class="provider-name">Vijay Khatri</div>
+            <div class="provider-service"><i class="fa-solid fa-bug-slash" style="font-size:12px"></i> Pest Control</div>
+            <div class="verified-badge"><i class="fa-solid fa-circle-check" style="font-size:11px"></i> Verified</div>
+          </div>
+        </div>
+        <div class="provider-info">
+          <div><span class="stars">★★★★☆</span><span class="rating-num">4.6</span></div>
+          <div class="charges">₹800/session</div>
+        </div>
+        <div class="provider-meta"><i class="fa-solid fa-briefcase" style="font-size:12px"></i> 7 yrs exp · Jaipur</div>
+        <button class="book-btn" onclick="bookNow('Vijay Khatri')">Book now</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-title">How it works</div>
+    <div class="section-sub">3 simple steps to get your service done</div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Search service</h3>
+        <p>Apni city aur service type karo. Hamare 1200+ verified providers list mein aajayenge.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Provider chunein</h3>
+        <p>Ratings, charges aur experience dekh ke apna favourite provider select karo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Booking confirm karein</h3>
+        <p>Date, time aur address enter karo. Booking instantly confirm ho jayegi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Kya aap service provider hain?</h2>
+  <p>Apna profile banao, bookings lo aur apna business badhao</p>
+  <div class="cta-btns">
+    <button class="cta-primary" onclick="alert('Provider registration coming soon!')">
+      <i class="fa-solid fa-user-plus"></i> Provider ke roop mein register karein
+    </button>
+    <button class="cta-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+      Aur jaankari
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Local Services Connect &nbsp;·&nbsp; Jaipur, Rajasthan &nbsp;·&nbsp; All rights reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

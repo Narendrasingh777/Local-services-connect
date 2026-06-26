@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – LocalConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:       #2563EB;
+      --brand-dark:  #1D4ED8;
+      --brand-light: #EFF6FF;
+      --text-main:   #111827;
+      --text-muted:  #6B7280;
+      --border:      #E5E7EB;
+      --bg:          #F9FAFB;
+      --white:       #FFFFFF;
+      --error:       #EF4444;
+      --success:     #10B981;
+      --radius:      12px;
+      --shadow:      0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 44px 48px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo .dot {
+      width: 9px; height: 9px;
+      background: var(--brand);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    /* Role tabs */
+    .role-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .role-tab {
+      flex: 1;
+      padding: 10px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+    }
+    .role-tab.active {
+      border-color: var(--brand);
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+    .role-tab .icon { display: block; font-size: 20px; margin-bottom: 4px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap .icon {
+      position: absolute; left: 13px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted); font-size: 15px; pointer-events: none;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    input.error-field { border-color: var(--error); }
+
+    .toggle-pw {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 15px;
+    }
+
+    /* Password strength */
+    .pw-strength {
+      margin-top: 8px;
+      display: flex;
+      gap: 5px;
+    }
+    .pw-bar {
+      flex: 1; height: 3px; border-radius: 2px;
+      background: var(--border);
+      transition: background .3s;
+    }
+    .pw-bar.weak   { background: #EF4444; }
+    .pw-bar.medium { background: #F59E0B; }
+    .pw-bar.strong { background: #10B981; }
+    .pw-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 4px 0 20px;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .terms input { margin-top: 2px; }
+    .terms a { color: var(--brand); text-decoration: none; }
+    .terms a:hover { text-decoration: underline; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .msg { font-size: 12px; margin-top: 4px; }
+    .msg.error  { color: var(--error); }
+    .msg.success { color: var(--success); }
+
+    .login-row {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .login-row a { color: var(--brand); font-weight: 500; text-decoration: none; }
+    .login-row a:hover { text-decoration: underline; }
+
+    @media (max-width: 500px) {
+      .page-wrap { padding: 32px 22px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="logo"><span class="dot"></span> LocalConnect</div>
+  <h1>Account banayein 🚀</h1>
+  <p class="sub">Free mein register karein aur shuru karein</p>
+
+  <!-- Role Selection -->
+  <div class="role-tabs">
+    <button class="role-tab active" data-role="customer" onclick="setRole('customer', this)">
+      <span class="icon">🛒</span>Customer
+    </button>
+    <button class="role-tab" data-role="provider" onclick="setRole('provider', this)">
+      <span class="icon">🔧</span>Service Provider
+    </button>
+  </div>
+
+  <form id="signupForm" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">Pehla naam</label>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input type="text" id="firstName" placeholder="Rahul"/>
+        </div>
+        <p class="msg error" id="firstNameErr"></p>
+      </div>
+      <div class="form-group">
+        <label for="lastName">Aakhiri naam</label>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input type="text" id="lastName" placeholder="Sharma"/>
+        </div>
+        <p class="msg error" id="lastNameErr"></p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <div class="input-wrap">
+        <span class="icon">✉</span>
+        <input type="email" id="email" placeholder="aap@example.com" autocomplete="email"/>
+      </div>
+      <p class="msg error" id="emailErr"></p>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Mobile number</label>
+      <div class="input-wrap">
+        <span class="icon">📱</span>
+        <input type="tel" id="phone" placeholder="9876543210"/>
+      </div>
+      <p class="msg error" id="phoneErr"></p>
+    </div>
+
+    <!-- Provider-only field -->
+    <div class="form-group" id="serviceField" style="display:none;">
+      <label for="service">Aapki service</label>
+      <div class="input-wrap">
+        <span class="icon">🔧</span>
+        <input type="text" id="service" placeholder="e.g. Electrician, Plumber..."/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <span class="icon">🔒</span>
+        <input type="password" id="password" placeholder="••••••••" oninput="checkStrength(this.value)"/>
+        <button type="button" class="toggle-pw" id="togglePw">👁</button>
+      </div>
+      <div class="pw-strength">
+        <div class="pw-bar" id="bar1"></div>
+        <div class="pw-bar" id="bar2"></div>
+        <div class="pw-bar" id="bar3"></div>
+      </div>
+      <p class="pw-label" id="pwLabel"></p>
+      <p class="msg error" id="pwErr"></p>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPw">Password confirm karein</label>
+      <div class="input-wrap">
+        <span class="icon">🔒</span>
+        <input type="password" id="confirmPw" placeholder="••••••••"/>
+      </div>
+      <p class="msg error" id="confirmPwErr"></p>
+    </div>
+
+    <label class="terms">
+      <input type="checkbox" id="terms"/>
+      Main <a href="#">Terms of Service</a> aur <a href="#">Privacy Policy</a> se setji hoon
+    </label>
+    <p class="msg error" id="termsErr"></p>
+
+    <button type="submit" class="btn-primary">Account banayein</button>
+    <p class="msg success" id="signupSuccess" style="text-align:center;margin-top:10px;"></p>
+  </form>
+
+  <p class="login-row">Pehle se account hai? <a href="login.html">Login karein</a></p>
+</div>
+
+<script>
+  let selectedRole = 'customer';
+
+  function setRole(role, el) {
+    selectedRole = role;
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('serviceField').style.display = role === 'provider' ? 'block' : 'none';
+  }
+
+  document.getElementById('togglePw').addEventListener('click', function() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+    this.textContent = pw.type === 'password' ? '👁' : '🙈';
+  });
+
+  function checkStrength(val) {
+    const bars = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+    const label = document.getElementById('pwLabel');
+    bars.forEach(b => b.className = 'pw-bar');
+    if (!val) { label.textContent = ''; return; }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/[0-9]/.test(val) && /[^a-zA-Z0-9]/.test(val)) score++;
+    const labels = ['', 'Kamzor', 'Theek hai', 'Mazboot'];
+    const cls    = ['', 'weak', 'medium', 'strong'];
+    for (let i = 0; i < score; i++) bars[i].classList.add(cls[score]);
+    label.textContent = score ? labels[score] : '';
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = {
+      firstName:   { el: document.getElementById('firstName'), err: document.getElementById('firstNameErr'), msg: 'Pehla naam zaroori hai.' },
+      lastName:    { el: document.getElementById('lastName'),  err: document.getElementById('lastNameErr'),  msg: 'Aakhiri naam zaroori hai.' },
+      email:       { el: document.getElementById('email'),     err: document.getElementById('emailErr'),     msg: '' },
+      phone:       { el: document.getElementById('phone'),     err: document.getElementById('phoneErr'),     msg: '' },
+      password:    { el: document.getElementById('password'),  err: document.getElementById('pwErr'),        msg: '' },
+      confirmPw:   { el: document.getElementById('confirmPw'), err: document.getElementById('confirmPwErr'), msg: '' },
+    };
+
+    // Clear errors
+    Object.values(fields).forEach(f => { f.err.textContent = ''; f.el.classList.remove('error-field'); });
+    document.getElementById('termsErr').textContent = '';
+    document.getElementById('signupSuccess').textContent = '';
+
+    // Validate
+    ['firstName','lastName'].forEach(key => {
+      if (!fields[key].el.value.trim()) {
+        fields[key].err.textContent = fields[key].msg;
+        fields[key].el.classList.add('error-field');
+        valid = false;
+      }
+    });
+
+    if (!fields.email.el.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.el.value)) {
+      fields.email.err.textContent = 'Sahi email daalen.';
+      fields.email.el.classList.add('error-field');
+      valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(fields.phone.el.value.trim())) {
+      fields.phone.err.textContent = 'Sahi 10-digit mobile number daalen.';
+      fields.phone.el.classList.add('error-field');
+      valid = false;
+    }
+
+    if (fields.password.el.value.length < 6) {
+      fields.password.err.textContent = 'Password kam se kam 6 characters ka hona chahiye.';
+      fields.password.el.classList.add('error-field');
+      valid = false;
+    }
+
+    if (fields.confirmPw.el.value !== fields.password.el.value) {
+      fields.confirmPw.err.textContent = 'Dono passwords match nahi kar rahe.';
+      fields.confirmPw.el.classList.add('error-field');
+      valid = false;
+    }
+
+    if (!document.getElementById('terms').checked) {
+      document.getElementById('termsErr').textContent = 'Terms accept karna zaroori hai.';
+      valid = false;
+    }
+
+    if (valid) {
+      // ✅ Yahan apna API/backend call lagayein
+      document.getElementById('signupSuccess').textContent = '✓ Account ban gaya! Login page par ja rahe hain...';
+      // setTimeout(() => window.location.href = 'login.html', 1500);
+    }
+  });
+</script>
+</body>
+</html>
